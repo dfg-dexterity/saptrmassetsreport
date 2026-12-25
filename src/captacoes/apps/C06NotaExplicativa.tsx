@@ -33,7 +33,7 @@ import {
   type MovContrato,
   type PosicaoDivida,
 } from "../lib/divida";
-import { arredondarTabela, ratear, saldosMil } from "../lib/arredondamento";
+import { arredondarTabela, ratear, saldosMil } from "../../shared/lib/arredondamento";
 
 const rel = relatorioCaptacao("c06");
 const tooltipStyle = { borderRadius: 8, border: "1px solid #d9d9d9", fontFamily: "72, Arial", fontSize: 12 };

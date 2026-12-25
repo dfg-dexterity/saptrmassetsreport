@@ -5,16 +5,19 @@ o SAP S/4HANA Treasury and Risk Management), no mesmo formato do demo *Gestão d
 visual do **SAP Fiori mais recente – tema Horizon** (fonte SAP “72”, shell bar branca, tiles e cards arredondados, paleta e
 cores semânticas do Horizon).
 
-São **dois produtos separados**, cada um com a sua página, Launchpad, rotas e alertas:
+São **três produtos vendidos separadamente**, cada um com a sua página, Launchpad, rotas e alertas, mais um **portal**
+que apresenta os três, mostra o que cada relatório entrega e libera as demos por cadastro de e-mail:
 
-| Produto | Página | Conteúdo |
+| Página | O que é | Conteúdo |
 | --- | --- | --- |
-| **Aplicações Financeiras** | `index.html` | Premissas, benchmark (% do CDI), Carteira-Mestre, R01 a R12, Painel de KPIs, catálogo de CDS Views |
-| **Captações Financeiras** (dívida) | `captacoes.html` | Premissas, C00 a C06, Painel de KPIs, catálogo de CDS Views |
+| `index.html` | **Portal do Reporting Pack** | Os três produtos, destaques de cada relatório, informações do aplicativo e acesso às demos |
+| `aplicacoes.html` | **Aplicações Financeiras** | Premissas, benchmark (% do CDI), Carteira-Mestre, R01 a R12, Painel de KPIs, catálogo de CDS Views |
+| `captacoes.html` | **Captações Financeiras** (dívida) | Premissas, C00 a C06, Painel de KPIs, catálogo de CDS Views |
+| `derivativos.html` | **Derivativos** | Premissas, D00 a D06, Painel de KPIs, catálogo de CDS Views |
 
 > **Os dados são fictícios, do ambiente de teste da Dexterity.** As premissas gerais (CDI, Selic, IPCA, TJLP, TLP, PTAX) são
 > importadas do SAP e ficam somente leitura; valores posteriores ao último dado disponível são projetados com esse
-> último dado. Os dois produtos exibem esse aviso em todas as telas. Não há backend: o app é 100% estático.
+> último dado. Os três produtos exibem esse aviso em todas as telas. Não há backend: o app é 100% estático.
 
 ## Aplicações Financeiras
 
@@ -99,13 +102,29 @@ disponível. Detalhes em [docs/GUIA-CAPTACOES.md](docs/GUIA-CAPTACOES.md).
 - **Central de alertas** (sino na shell bar) própria de cada produto.
 - Layout responsivo (desktop, tablet e celular).
 
+## Portal, cadastro de acesso e página do site
+
+- **Portal** (`index.html`, `src/portal`): usa o design system do site dexterityit.com.br (`src/portal/site.css`, copiado
+  do bloco de estilo das páginas do Odoo) e lê os catálogos de relatórios dos três produtos, então os destaques de cada
+  relatório ficam sempre iguais aos da demo.
+- **Cadastro de acesso** (`src/shared/acesso`): quem abre uma demo sem cadastro vê um formulário em que só o e-mail é
+  obrigatório. O acesso é liberado na hora, vale para as três demos naquele navegador (`localStorage`) e o cadastro
+  vira um lead no CRM do Odoo pelo formulário público do site (`/website/form/crm.lead`). É uma barreira de cadastro,
+  não de segurança: o site é estático e os dados são fictícios. Em `localhost` o acesso é liberado sem criar lead, e no
+  viewer de Artifacts do claude.ai não há cadastro.
+- **Página do site** (`/reporting-pack` no Odoo): `npm run site` renderiza o mesmo miolo do portal em
+  `docs/site/reporting-pack.html` (estilos `rp-*` + HTML, com os botões apontando para as demos). Esse arquivo entra no
+  bloco "Código incorporado" da página, entre o menu e o rodapé do site. Mudou um relatório ou um texto do portal? Rode
+  `npm run site` e atualize o bloco no Odoo.
+
 ## Rodando localmente
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173 (Aplicações) e http://localhost:5173/captacoes.html (Captações)
-npm run build      # gera a pasta dist/ com as duas páginas
+npm run dev        # http://localhost:5173 (portal), /aplicacoes.html, /captacoes.html e /derivativos.html
+npm run build      # gera a pasta dist/ com o portal e as três demos
 npm run preview    # serve o build em http://localhost:4173
+npm run site       # gera docs/site/reporting-pack.html, o miolo da página /reporting-pack do site
 ```
 
 ## Publicação
@@ -114,17 +133,21 @@ A demo é publicada pelo **GitHub Pages**: cada push na branch `main` roda o wor
 compila o projeto e publica a pasta `dist/` (em *Settings → Pages → Build and deployment*, a fonte precisa ser
 **GitHub Actions**). Pull requests só compilam e fazem o typecheck.
 
-| Produto | URL |
+| Página | URL |
 | --- | --- |
-| Aplicações Financeiras | `https://reporting-pack.dexterityit.com.br/` |
+| Portal (os três produtos) | `https://reporting-pack.dexterityit.com.br/` |
+| Aplicações Financeiras | `https://reporting-pack.dexterityit.com.br/aplicacoes` |
 | Captações Financeiras | `https://reporting-pack.dexterityit.com.br/captacoes` |
+| Derivativos | `https://reporting-pack.dexterityit.com.br/derivativos` |
 
 Sem o domínio próprio, o site fica em `https://dfg-dexterity.github.io/saptrmassetsreport/`. Links diretos para um
-relatório também funcionam, ex.: `https://reporting-pack.dexterityit.com.br/captacoes#/c04-covenants`.
+relatório também funcionam, ex.: `https://reporting-pack.dexterityit.com.br/captacoes#/c04-covenants`. Os links antigos
+da demo de Aplicações na raiz (`…/#/r01-composicao`) são redirecionados para `aplicacoes.html`.
 
 - Domínio próprio: em *Settings → Pages → Custom domain*, informe `reporting-pack.dexterityit.com.br` e marque *Enforce
   HTTPS*; no DNS (GoDaddy), crie o registro **CNAME** `reporting-pack` → `dfg-dexterity.github.io`.
-- `/captacoes` é um atalho criado no build que redireciona para `captacoes.html` mantendo a rota `#/...`.
+- `/aplicacoes`, `/captacoes` e `/derivativos` são atalhos criados no build que redirecionam para a página do produto
+  mantendo a rota `#/...`.
 - `vercel.json` continua no repositório para quem preferir publicar na Vercel (clean URLs e cache dos assets); basta
   importar o repositório lá.
 
@@ -132,7 +155,7 @@ relatório também funcionam, ex.: `https://reporting-pack.dexterityit.com.br/ca
 
 O build (`dist/`) é estático e usa **rotas com hash** (`/#/r01-composicao`) e caminhos relativos, então funciona em
 qualquer subpasta de qualquer site, sem configuração de servidor: `npm run build` e copie o conteúdo de `dist/` para a
-pasta desejada (Aplicações em `index.html`, Captações em `captacoes.html`). Para incorporar em uma página:
+pasta desejada (portal em `index.html` e uma página por produto). Para incorporar em uma página:
 
 ```html
 <iframe
@@ -145,8 +168,8 @@ pasta desejada (Aplicações em `index.html`, Captações em `captacoes.html`). 
 
 ### Arquivo único
 
-`npm run build:single` gera `dist-single/index.html` (Aplicações) e `dist-single/captacoes.html` (Captações): cada um é um
-único arquivo HTML com JS, CSS e fontes embutidos, que abre direto no navegador, sem servidor.
+`npm run build:single` gera `dist-single/aplicacoes.html`, `dist-single/captacoes.html` e `dist-single/derivativos.html`:
+cada um é um único arquivo HTML com JS, CSS e fontes embutidos, que abre direto no navegador, sem servidor.
 
 Dentro do viewer de Artifacts do claude.ai o app detecta o ambiente sozinho: usa navegação em memória, entrega o Excel
 pela confirmação de download do viewer e esconde o botão Imprimir (bloqueado nesse frame).
@@ -155,13 +178,18 @@ pela confirmação de download do viewer e esconde o botão Imprimir (bloqueado 
 
 ```
 src/
-  shared/          tudo que os dois produtos usam
+  portal/          página de entrada: os três produtos, destaques dos relatórios e cadastro de acesso (visual do site)
+  shared/          tudo que os três produtos usam
+    acesso/        cadastro de e-mail que libera as demos (tela de acesso e envio do lead ao CRM)
     components/    fiori/ (tile, card, tabela, filtros, status, KPI…) e shell/ (shell bar, Dynamic Page, "Sobre")
     context/       data-base e premissas importadas do SAP; informações do produto e alertas
     data/          mercado (premissas SAP, CDI mensal), empresas, dados corporativos, CDS Views
     lib/           calendário de dias úteis, taxas, formatação, exportação Excel
   aplicacoes/      produto Aplicações Financeiras (apps, dados, motor, benchmark)
   captacoes/       produto Captações Financeiras (apps, contratos, motor da dívida, covenants, fechamento)
+  derivativos/     produto Derivativos (apps, contratos, marcação a mercado, movimentação, sensibilidade, fechamento)
+scripts/           gerador do miolo da página /reporting-pack do site (npm run site)
+docs/site/         miolo gerado, pronto para o bloco "Código incorporado" do Odoo
 ```
 
 Para trocar os dados de demonstração, edite `src/aplicacoes/data/carteira.ts` (renda fixa bancária), `tesouro.ts`,

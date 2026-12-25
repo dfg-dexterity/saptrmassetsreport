@@ -29,7 +29,7 @@ import {
   type TipoContrato,
 } from "../lib/carteiraMestre";
 import { posicaoTimeDeposit, resgateTimeDeposit } from "../lib/timeDeposit";
-import { arredondarTabela, ratear } from "../../captacoes/lib/arredondamento";
+import { arredondarTabela, ratear } from "../../shared/lib/arredondamento";
 import { fmtBRL, fmtCompact, fmtDec, fmtNum, fmtPct, plural } from "../../shared/lib/format";
 
 const rel = relatorioPorId("r02");

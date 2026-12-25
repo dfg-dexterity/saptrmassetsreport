@@ -7,8 +7,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "build:single": "tsc --noEmit && vite build --mode single-aplicacoes && vite build --mode single-captacoes",
+    "build:single": "tsc --noEmit && vite build --mode single-aplicacoes && vite build --mode single-captacoes && vite build --mode single-derivativos",
     "preview": "vite preview",
+    "site": "node scripts/gerar-pagina-site.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

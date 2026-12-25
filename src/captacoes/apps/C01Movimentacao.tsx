@@ -16,7 +16,7 @@ import { ESCOPOS, useDivida, type Escopo } from "../context/useDivida";
 import { relatorioCaptacao } from "../data/catalogo";
 import { GRUPO_MODALIDADE, type ContratoDivida } from "../data/contratos";
 import { diferencaRollforward, movimentacaoDivida, totalDivida, type CamposMov, type MovContrato } from "../lib/divida";
-import { arredondarTabela, ratear, saldosMil } from "../lib/arredondamento";
+import { arredondarTabela, ratear, saldosMil } from "../../shared/lib/arredondamento";
 import { PERIODOS, periodoApuracao, type Periodo, type PeriodoApuracao } from "../lib/periodos";
 
 const rel = relatorioCaptacao("c01");

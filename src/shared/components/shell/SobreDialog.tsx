@@ -2,6 +2,7 @@ import { ShieldCheck, X } from "lucide-react";
 import { useEffect } from "react";
 import { useProduto } from "../../context/ProdutoContext";
 import { AVISO_DADOS } from "../../data/mercado";
+import { EM_ARTIFACT } from "../../lib/ambiente";
 import { Button } from "../fiori/Button";
 
 /** sap.m.Dialog – informações sobre a demonstração do produto */
@@ -50,7 +51,15 @@ export function SobreDialog({ onClose }: { onClose: () => void }) {
             </li>
           </ul>
         </div>
-        <footer className="flex justify-end gap-2 px-5 py-3 bg-[#f5f6f7] border-t border-line-soft">
+        <footer className="flex items-center justify-between gap-3 px-5 py-3 bg-[#f5f6f7] border-t border-line-soft">
+          {/* O Reporting Pack tem três produtos vendidos separadamente; o portal apresenta os outros dois */}
+          {EM_ARTIFACT ? (
+            <span />
+          ) : (
+            <a href="./" className="text-sm text-link hover:underline">
+              Ver os três produtos do Reporting Pack
+            </a>
+          )}
           <Button variant="emphasized" onClick={onClose}>
             Fechar
           </Button>

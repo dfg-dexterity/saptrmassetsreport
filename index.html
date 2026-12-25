@@ -3,12 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Demo do Reporting Pack de Aplicações Financeiras – SAP S/4HANA Treasury and Risk Management, no padrão SAP Fiori Horizon." />
+    <meta name="description" content="Reporting Pack da Dexterity para o SAP S/4HANA Treasury and Risk Management: três produtos vendidos separadamente (Aplicações Financeiras, Captações Financeiras e Derivativos), com demos online no padrão SAP Fiori." />
+    <meta name="theme-color" content="#1B1B1B" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <title>Reporting Pack – Aplicações Financeiras | Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <title>Reporting Pack | Aplicações, Captações e Derivativos no SAP TRM | Dexterity</title>
+    <!-- Links antigos da demo de Aplicações (…/#/r01-composicao) continuam funcionando -->
+    <script>
+      if (/^#\//.test(location.hash) && location.hash.length > 2) location.replace("./aplicacoes.html" + location.hash);
+    </script>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/aplicacoes/main.tsx"></script>
+    <script type="module" src="/src/portal/main.tsx"></script>
   </body>
 </html>

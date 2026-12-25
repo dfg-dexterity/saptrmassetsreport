@@ -1,6 +1,6 @@
 name: CI e deploy (GitHub Pages)
 
-# Publicação: cada push em main compila o projeto e publica a pasta dist/ no GitHub Pages
+# Publicação: cada push em main compila o projeto (portal + três produtos) e publica a pasta dist/ no GitHub Pages
 # (Settings → Pages → Build and deployment → Source: GitHub Actions). Pull requests só
 # compilam e fazem o typecheck. O vercel.json continua válido para publicar na Vercel.
 
@@ -28,13 +28,15 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - name: Atalho /captacoes (redireciona para captacoes.html mantendo a rota #/...)
+      - name: Atalhos /aplicacoes, /captacoes e /derivativos (redirecionam para a página do produto mantendo a rota #/...)
         run: |
-          mkdir -p dist/captacoes
-          cat > dist/captacoes/index.html <<'EOF'
-          <!doctype html><meta charset="utf-8"><title>Captações Financeiras</title>
-          <script>location.replace("../captacoes.html" + location.hash);</script>
+          for produto in aplicacoes captacoes derivativos; do
+            mkdir -p "dist/$produto"
+            cat > "dist/$produto/index.html" <<EOF
+          <!doctype html><meta charset="utf-8"><title>Reporting Pack</title>
+          <script>location.replace("../$produto.html" + location.hash);</script>
           EOF
+          done
           touch dist/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
