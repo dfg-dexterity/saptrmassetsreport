@@ -22,7 +22,7 @@ export interface ItemSobre {
 }
 
 export interface ProdutoInfo {
-  id: "aplicacoes" | "captacoes";
+  id: "aplicacoes" | "captacoes" | "derivativos";
   /** Nome exibido na shell bar (ex.: "Aplicações Financeiras") */
   nome: string;
   /** Linha de apresentação no Launchpad */
@@ -37,7 +37,7 @@ interface Ctx extends ProdutoInfo {
 
 const ProdutoContext = createContext<Ctx | null>(null);
 
-/** Identidade do produto (Aplicações × Captações) e alertas calculados para a data-base */
+/** Identidade do produto (Aplicações, Captações ou Derivativos) e alertas calculados para a data-base */
 export function ProdutoProvider({
   info,
   usarAlertas,

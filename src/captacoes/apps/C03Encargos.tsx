@@ -36,7 +36,7 @@ import {
   type EncargosContrato,
   type PosicaoDivida,
 } from "../lib/divida";
-import { arredondarTabela, ratear } from "../lib/arredondamento";
+import { arredondarTabela, ratear } from "../../shared/lib/arredondamento";
 import { PERIODOS, periodoApuracao, type Periodo, type PeriodoApuracao } from "../lib/periodos";
 
 const rel = relatorioCaptacao("c03");
