@@ -4,7 +4,7 @@ import { useFormularioAcesso } from "../shared/acesso/useFormularioAcesso";
 import { DexterityLogo } from "../shared/components/shell/DexterityLogo";
 import { AVISO_DADOS } from "../shared/data/mercado";
 import type { RelatorioBase } from "../shared/data/relatorio";
-import { APLICATIVO, PRODUTOS, SITE, TOTAL_FECHAMENTOS, TOTAL_RELATORIOS, type ProdutoPortal } from "./conteudo";
+import { APLICATIVO, FAQ, FICHA, PRODUTOS, SITE, TOTAL_FECHAMENTOS, TOTAL_RELATORIOS, type ProdutoPortal } from "./conteudo";
 
 /**
  * Portal do Reporting Pack: apresenta os três produtos (vendidos separadamente), o que cada relatório entrega, as
@@ -37,6 +37,7 @@ export function Portal() {
             <a href="#produtos">Produtos</a>
             <a href="#aplicativo">O aplicativo</a>
             <a href="#acesso">Acesso às demos</a>
+            <a href="#faq">FAQ</a>
             <a className="dx-btn" href={`${SITE}/contato`}>
               Falar com a gente
             </a>
@@ -183,10 +184,18 @@ export function ConteudoSite({ abrirDemo }: { abrirDemo?: AbrirDemo }) {
               <p>{a.texto}</p>
             </div>
           ))}
+          <h3 className="rp-grupo">Ficha técnica</h3>
+          <dl className="rp-ficha">
+            {FICHA.map((f) => (
+              <div key={f.rotulo}>
+                <dt>{f.rotulo}</dt>
+                <dd>{f.valor}</dd>
+              </div>
+            ))}
+          </dl>
           <div className="dx-demo">
             <p>
-              <strong>Demos navegáveis, build SAP em andamento.</strong> Pré-requisito: SAP S/4HANA com Treasury and Risk Management.{" "}
-              {AVISO_DADOS}
+              <strong>Demos navegáveis, build no SAP S/4HANA em andamento.</strong> {AVISO_DADOS}
             </p>
             <a className="dx-btn" href={`${SITE}/contato`}>
               Agendar uma demonstração
@@ -224,6 +233,36 @@ export function ConteudoSite({ abrirDemo }: { abrirDemo?: AbrirDemo }) {
                 <span className="rp-demo__go">Acessar a demo</span>
               </a>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="dx-section" id="faq">
+        <div className="dx-wrap">
+          <div className="dx-sec-head">
+            <h2>Perguntas frequentes</h2>
+            <p>Requisitos, dados, inteligência artificial, atualização e segurança. Vale para os três produtos.</p>
+          </div>
+          {FAQ.map((g) => (
+            <div className="rp-faq" key={g.grupo}>
+              <h3 className="rp-grupo">{g.grupo}</h3>
+              <div className="rp-faq__itens">
+                {g.itens.map((i) => (
+                  <details key={i.pergunta}>
+                    <summary>{i.pergunta}</summary>
+                    <p>{i.resposta}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          ))}
+          <div className="dx-demo">
+            <p>
+              <strong>Ficou alguma dúvida?</strong> Fale com quem constrói o Reporting Pack.
+            </p>
+            <a className="dx-btn" href={`${SITE}/contato`}>
+              Falar com a gente
+            </a>
           </div>
         </div>
       </section>
