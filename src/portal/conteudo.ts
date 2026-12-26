@@ -129,13 +129,116 @@ export const APLICATIVO: { codigo: string; titulo: string; texto: string }[] = [
     codigo: "05 · Clean Core",
     titulo: "Dentro do S/4HANA",
     texto:
-      "Extensão em ABAP Cloud no próprio SAP S/4HANA. Lê contratos, fluxos e posições do Treasury and Risk Management por CDS views e APIs liberadas, sem modificar o padrão da SAP.",
+      "Build feito no próprio SAP S/4HANA, em ABAP Cloud e aderente ao Clean Core. Lê contratos, fluxos e posições do Treasury and Risk Management por CDS views e APIs liberadas, sem modificar o padrão da SAP.",
   },
   {
     codigo: "06 · Brasil",
     titulo: "Regras brasileiras",
     texto:
       "CDI, IPCA, TJLP e PTAX, IRRF regressivo e IOF, e os pronunciamentos do CPC que regem o fechamento de instrumentos financeiros: CPC 48, CPC 40, CPC 46, CPC 26, CPC 20 e CPC 03.",
+  },
+];
+
+/** Ficha técnica: o que o cliente precisa ter e o que a assinatura inclui. */
+export const FICHA: { rotulo: string; valor: string }[] = [
+  { rotulo: "Build", valor: "Feito no SAP S/4HANA, em ABAP Cloud" },
+  { rotulo: "Edição", valor: "Hoje, apenas SAP S/4HANA Private Edition" },
+  { rotulo: "Versão mínima", valor: "SAP S/4HANA 2022" },
+  { rotulo: "Pré-requisito", valor: "SAP Treasury and Risk Management (TRM) instalado" },
+  { rotulo: "Inteligência artificial", valor: "Uso incluído na assinatura" },
+  { rotulo: "Atualizações", valor: "Incluídas na assinatura" },
+];
+
+/** Perguntas frequentes, por assunto. Valem para os três produtos. */
+export const FAQ: { grupo: string; itens: { pergunta: string; resposta: string }[] }[] = [
+  {
+    grupo: "Requisitos",
+    itens: [
+      {
+        pergunta: "Onde o aplicativo é construído e onde ele roda?",
+        resposta:
+          "O build é feito no SAP S/4HANA, em ABAP Cloud, com apps no padrão SAP Fiori. O aplicativo roda dentro do seu S/4HANA, sem servidor à parte e sem copiar os contratos para outro sistema.",
+      },
+      {
+        pergunta: "Quais edições e versões do SAP são atendidas?",
+        resposta:
+          "Hoje o aplicativo está disponível apenas para o SAP S/4HANA Private Edition, a partir da versão 2022. Public Edition, instalações on-premise e SAP ECC ainda não são atendidos.",
+      },
+      {
+        pergunta: "Preciso ter o TRM?",
+        resposta:
+          "Sim. O SAP Treasury and Risk Management (TRM) precisa estar instalado, com os contratos lançados nele. É do TRM que saem os contratos, os fluxos e as posições. Se a sua empresa ainda não usa o TRM, a Dexterity também faz essa implantação.",
+      },
+      {
+        pergunta: "Preciso contratar os três produtos?",
+        resposta:
+          "Não. Aplicações Financeiras, Captações Financeiras e Derivativos são vendidos separadamente. Você contrata um, dois ou os três.",
+      },
+      {
+        pergunta: "Como é a implantação?",
+        resposta:
+          "Começa por um levantamento dos seus contratos, contas e regras. Depois vêm a instalação no S/4HANA, o mapeamento dos tipos de produto e das contas, os acessos e a conciliação inicial com o razão. O prazo é definido no levantamento.",
+      },
+    ],
+  },
+  {
+    grupo: "Dados",
+    itens: [
+      {
+        pergunta: "De onde vêm os dados?",
+        resposta:
+          "Do próprio SAP: contratos, fluxos, posições e avaliações do TRM, lançamentos do FI-GL, câmbio e taxas. A exceção são alguns dados que não existem no SAP e fazem parte de outros aceleradores da Dexterity, como o Market Data Feed, que traz índices, câmbio e curvas do BCB, da B3 e da ANBIMA, e o Rates & MTM, que calcula curvas e marcação a mercado.",
+      },
+      {
+        pergunta: "Onde ficam as regras da minha empresa?",
+        resposta:
+          "Benchmark, limites da política de investimentos, covenants e mapeamento de contas são cadastrados no próprio aplicativo, com data de vigência e histórico de alterações.",
+      },
+      {
+        pergunta: "O aplicativo altera alguma coisa no SAP?",
+        resposta:
+          "Não altera contratos nem lançamentos. Ele lê o TRM e o FI-GL e grava, em tabelas próprias, só os parâmetros e os resultados do fechamento. Captura, contabilização e liquidação das operações continuam no SAP padrão.",
+      },
+    ],
+  },
+  {
+    grupo: "IA, atualização e Clean Core",
+    itens: [
+      {
+        pergunta: "O aplicativo usa inteligência artificial?",
+        resposta:
+          "Sim, e o uso da IA está incluído na assinatura, sem cobrança à parte. Os números dos relatórios saem de regras de cálculo no SAP, com a origem de cada valor à vista.",
+      },
+      {
+        pergunta: "O aplicativo fica atualizado?",
+        resposta:
+          "Sim, a ferramenta está sempre atualizada. As atualizações e o suporte fazem parte da assinatura e acompanham as novas versões do S/4HANA, as normas contábeis e as tabelas fiscais, como IRRF e IOF. Cada tabela fiscal tem vigência, e uma alíquota nova não muda um fechamento já aprovado.",
+      },
+      {
+        pergunta: "É aderente ao Clean Core?",
+        resposta:
+          "Sim. O aplicativo é uma extensão em ABAP Cloud, lê o SAP por CDS views e APIs liberadas e não modifica o código padrão. Quando a SAP ainda não liberou uma interface, o acesso fica isolado em um componente separado. Assim, o upgrade do S/4HANA não esbarra em código padrão modificado.",
+      },
+    ],
+  },
+  {
+    grupo: "Segurança e auditoria",
+    itens: [
+      {
+        pergunta: "Quem pode ver cada informação?",
+        resposta:
+          "O acesso usa as autorizações do SAP, por empresa e por tipo de contrato, com papéis para tesouraria, contabilidade, controladoria, risco e auditoria. Quem prepara o fechamento não é quem aprova.",
+      },
+      {
+        pergunta: "Atende um grupo com várias empresas?",
+        resposta: "Sim. Os relatórios abrem por empresa ou no consolidado, e cada usuário vê só as empresas a que tem acesso.",
+      },
+      {
+        pergunta: "Como a auditoria confere os números?",
+        resposta:
+          "O catálogo de CDS views mostra a origem de cada coluna, e as alterações de cadastro ficam registradas com usuário, data e valor anterior. Cada relatório exporta para Excel e PDF.",
+      },
+    ],
   },
 ];
 
